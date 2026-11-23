@@ -33,14 +33,14 @@ A small support team gets tickets in Zendesk or Freshdesk, talks in Slack, and t
 
 You need **Node.js 22.18 or newer** (TypeScript runs directly in Node, no build step) and Git. No API key, no Slack, no Google account.
 
-On Windows, clone into a short path such as `C:\dev\` to stay clear of long-path problems. Replace `<repo-url>` with the repository URL.
+On Windows, clone into a short path such as `C:\dev\` to stay clear of long-path problems.
 
 **PowerShell (Windows PowerShell 5.1 or PowerShell 7):**
 
 ```powershell
 New-Item -ItemType Directory -Force C:\dev | Out-Null
 cd C:\dev
-git clone <repo-url> bilingual-helpdesk-sync
+git clone https://github.com/RawBud11/bilingual-helpdesk-sync.git bilingual-helpdesk-sync
 cd bilingual-helpdesk-sync
 npm ci
 npm test
@@ -53,7 +53,7 @@ npm run eval
 
 ```bash
 mkdir -p ~/dev && cd ~/dev
-git clone <repo-url> bilingual-helpdesk-sync
+git clone https://github.com/RawBud11/bilingual-helpdesk-sync.git bilingual-helpdesk-sync
 cd bilingual-helpdesk-sync
 npm ci
 npm test
