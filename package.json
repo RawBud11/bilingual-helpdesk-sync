@@ -1,0 +1,25 @@
+{
+  "name": "bilingual-helpdesk-sync",
+  "version": "1.0.0",
+  "description": "Signed helpdesk webhooks to Slack alerts and a Google Sheet log, in English and Spanish, with urgent-case routing, masking and retries. Demo company Puentara is fictional.",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "demo": "node scripts/demo.ts",
+    "eval": "node scripts/eval.ts",
+    "seed": "node scripts/seed.ts",
+    "send": "node mock/helpdesk.ts",
+    "serve": "node src/server.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.1"
+  }
+}

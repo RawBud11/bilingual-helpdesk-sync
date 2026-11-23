@@ -1,0 +1,223 @@
+Captured output from real runs on Windows 11, Node v26.13.0, 2026-11-23.
+Puentara is a fictional company. All tickets are synthetic sample data.
+Ports are random free ports, so they change on every run.
+
+$ npm run demo
+Puentara (fictional) helpdesk sync: scripted demo, all on 127.0.0.1
+DEMO MODE: Slack and Sheets are local mocks
+Webhook receiver: http://127.0.0.1:60350/webhooks/helpdesk (health: /health)
+Mock Slack:        http://127.0.0.1:60348/services/demo
+Mock Sheets:       http://127.0.0.1:60349/macros/s/demo/exec
+Mock helpdesk:     sends 14 scripted deliveries
+
+  PT-1101  created  accepted  Normal  Fees  English  -> Sheet  (no Slack: below High)
+  PT-1102  created  accepted  Urgent  Card lost or stolen  Spanish  -> Slack, Sheet
+  PT-1103  created  accepted  High  Charge dispute  English  -> Slack, Sheet
+  PT-1103  created  duplicate (ignored)
+  PT-1103  created  duplicate (ignored)
+  rejected  unsigned request -> 401
+  PT-1105  created  accepted  High  Failed or pending transfer  Mixed  -> Slack, Sheet
+  rejected  stale timestamp -> 401
+  > Mock Slack will answer 429 to the next post
+  PT-1106  created  accepted  Urgent  Account access  English  -> Slack, Sheet  (Slack 429 -> waited 1s, retry ok)
+  rejected  bad signature (tampered body or wrong secret) -> 401
+  PT-1107  created  accepted  Normal  Tax forms  Spanish  -> Sheet  (no Slack: below High)
+  PT-1101  updated  accepted  Urgent  Fees  English  -> Slack, Sheet
+  PT-1101  updated  accepted  Urgent  Fees  English  -> Sheet  (Slack already posted)
+  PT-1108  created  accepted  Low  App bug  Spanish  -> Sheet  (no Slack: below High)
+
+Summary from this run
+  Deliveries received: 14
+  Accepted:            9
+  Rejected (401):      3
+  Duplicates ignored:  2
+  Slack posts:         5
+  Sheet rows:          7 (7 inserted, 2 updates)
+  Failed deliveries:   0
+
+Slack messages as received by the mock
+
+  | *URGENT | PT-1102 | Card lost or stolen*
+  | Priority raised from Low (helpdesk) to Urgent.
+  | Why urgent: the ticket mentions a lost or stolen card.
+  | Customer writes in Spanish: assign a Spanish-speaking agent.
+  | Subject: Me robaron la tarjeta [CARD NUMBER MASKED], bloquéenla ya
+  | Open the ticket: https://puentara-demo.example/tickets/PT-1102
+  | Reminder: A human handles this now. Contact the customer only through the secure channel.
+  | Reminder: Block the card first, then help with a replacement.
+
+  | *High | PT-1103 | Charge dispute*
+  | Priority raised from Low (helpdesk) to High.
+  | Customer writes in English.
+  | Subject: Charged twice for one invoice
+  | Open the ticket: https://puentara-demo.example/tickets/PT-1103
+  | Reminder: Collect the facts and explain the timeline. Don't promise an outcome.
+
+  | *High | PT-1105 | Failed or pending transfer*
+  | Priority raised from Normal (helpdesk) to High.
+  | Customer mixes English and Spanish: a bilingual agent is best.
+  | Subject: Hola, my transfer sigue pending
+  | Open the ticket: https://puentara-demo.example/tickets/PT-1105
+  | Reminder: Check the transfer status and share the usual timeline. Don't commit to a date you can't confirm.
+
+  | *URGENT | PT-1106 | Account access*
+  | Priority raised from High (helpdesk) to Urgent.
+  | Why urgent: the ticket mentions a possible account takeover.
+  | Customer writes in English.
+  | Subject: Someone changed my email, code [CODE MASKED] &lt;!channel&gt;
+  | Open the ticket: https://puentara-demo.example/tickets/PT-1106
+  | Reminder: A human handles this now. Contact the customer only through the secure channel.
+  | Reminder: Confirm the customer's identity through the secure channel before any account change.
+
+  | *URGENT | PT-1101 | Fees*
+  | Priority raised from Normal (helpdesk) to Urgent.
+  | Why urgent: the ticket mentions a lost or stolen card.
+  | Customer writes in English.
+  | Subject: Question about fees
+  | Open the ticket: https://puentara-demo.example/tickets/PT-1101
+  | Reminder: A human handles this now. Contact the customer only through the secure channel.
+  | Reminder: Link the published fee page. Fee refunds are a team lead's decision.
+  | Reminder: Block the card first, then help with a replacement.
+
+Files: output/sheet.csv, output/slack.jsonl
+Next: npm run demo -- --lang es (Spanish), npm run eval (urgent routing on labeled sample data)
+(exit code 0)
+
+$ type output\sheet.csv   (after the English run; the Synced at column is the run time)
+Ticket ID,Updated,Created,Status,Customer ID,Channel,Language,Category,Priority,Needs a human,Subject (masked),Link,Last event,Synced at
+PT-1101,2026-11-23T13:16:00Z,2026-11-23T13:00:00Z,pending,CUS-0101,email,English,Fees,Urgent,Yes,Question about fees,https://puentara-demo.example/tickets/PT-1101,updated,2026-11-23T22:34:04.402Z
+PT-1102,2026-11-23T13:02:00Z,2026-11-23T13:02:00Z,new,CUS-0102,chat,Spanish,Card lost or stolen,Urgent,Yes,"Me robaron la tarjeta [CARD NUMBER MASKED], bloquéenla ya",https://puentara-demo.example/tickets/PT-1102,created,2026-11-23T22:34:03.257Z
+PT-1103,2026-11-23T13:04:00Z,2026-11-23T13:04:00Z,new,CUS-0103,email,English,Charge dispute,High,Yes,Charged twice for one invoice,https://puentara-demo.example/tickets/PT-1103,created,2026-11-23T22:34:03.283Z
+PT-1105,2026-11-23T13:06:00Z,2026-11-23T13:06:00Z,new,CUS-0105,chat,Mixed,Failed or pending transfer,High,Yes,"Hola, my transfer sigue pending",https://puentara-demo.example/tickets/PT-1105,created,2026-11-23T22:34:03.317Z
+PT-1106,2026-11-23T13:08:00Z,2026-11-23T13:08:00Z,new,CUS-0106,email,English,Account access,Urgent,Yes,"Someone changed my email, code [CODE MASKED] <!channel>",https://puentara-demo.example/tickets/PT-1106,created,2026-11-23T22:34:04.349Z
+PT-1107,2026-11-23T13:10:00Z,2026-11-23T13:10:00Z,new,CUS-0107,email,Spanish,Tax forms,Normal,Yes,Formulario fiscal,https://puentara-demo.example/tickets/PT-1107,created,2026-11-23T22:34:04.362Z
+PT-1108,2026-11-23T13:12:00Z,2026-11-23T13:12:00Z,new,CUS-0108,email,Spanish,App bug,Low,No,La app se cierra sola,https://puentara-demo.example/tickets/PT-1108,created,2026-11-23T22:34:04.413Z
+
+$ npm run demo -- --lang es
+Sincronización de helpdesk de Puentara (ficticia): demo guionada, todo en 127.0.0.1
+MODO DEMO: Slack y Sheets son simulaciones locales
+Receptor de webhooks: http://127.0.0.1:60358/webhooks/helpdesk (estado: /health)
+Slack simulado:     http://127.0.0.1:60356/services/demo
+Sheets simulado:    http://127.0.0.1:60357/macros/s/demo/exec
+Helpdesk simulado:  envía 14 entregas guionadas
+
+  PT-1101  creado  aceptado  Media  Comisiones  Inglés  -> Hoja  (sin Slack: por debajo de Alta)
+  PT-1102  creado  aceptado  Urgente  Tarjeta perdida o robada  Español  -> Slack, Hoja
+  PT-1103  creado  aceptado  Alta  Disputa de cargo  Inglés  -> Slack, Hoja
+  PT-1103  creado  duplicado (ignorado)
+  PT-1103  creado  duplicado (ignorado)
+  rechazado  solicitud sin firma -> 401
+  PT-1105  creado  aceptado  Alta  Transferencia fallida o pendiente  Mixto  -> Slack, Hoja
+  rechazado  marca de tiempo vencida -> 401
+  > Slack simulado responderá 429 a la próxima publicación
+  PT-1106  creado  aceptado  Urgente  Acceso a la cuenta  Inglés  -> Slack, Hoja  (Slack 429 -> esperó 1 s, el reintento funcionó)
+  rechazado  firma inválida (cuerpo alterado o secreto incorrecto) -> 401
+  PT-1107  creado  aceptado  Media  Formularios fiscales  Español  -> Hoja  (sin Slack: por debajo de Alta)
+  PT-1101  actualizado  aceptado  Urgente  Comisiones  Inglés  -> Slack, Hoja
+  PT-1101  actualizado  aceptado  Urgente  Comisiones  Inglés  -> Hoja  (ya se publicó en Slack)
+  PT-1108  creado  aceptado  Baja  Error en la app  Español  -> Hoja  (sin Slack: por debajo de Alta)
+
+Resumen de esta ejecución
+  Entregas recibidas:     14
+  Aceptadas:              9
+  Rechazadas (401):       3
+  Duplicados ignorados:   2
+  Publicaciones en Slack: 5
+  Filas en la hoja:       7 (7 nuevas, 2 actualizaciones)
+  Entregas fallidas:      0
+
+Mensajes de Slack tal como los recibió la simulación
+
+  | *URGENTE | PT-1102 | Tarjeta perdida o robada*
+  | Se subió la prioridad de Baja (helpdesk) a Urgente.
+  | Por qué es urgente: el ticket menciona una tarjeta perdida o robada.
+  | El cliente escribe en español: asigna un agente que hable español.
+  | Asunto: Me robaron la tarjeta [CARD NUMBER MASKED], bloquéenla ya
+  | Abre el ticket: https://puentara-demo.example/tickets/PT-1102
+  | Recuerda: Lo atiende una persona ahora. Contacta al cliente solo por el canal seguro.
+  | Recuerda: Primero bloquea la tarjeta y luego ayuda con la reposición.
+
+  | *Alta | PT-1103 | Disputa de cargo*
+  | Se subió la prioridad de Baja (helpdesk) a Alta.
+  | El cliente escribe en inglés.
+  | Asunto: Charged twice for one invoice
+  | Abre el ticket: https://puentara-demo.example/tickets/PT-1103
+  | Recuerda: Reúne los hechos y explica los plazos. No prometas un resultado.
+
+  | *Alta | PT-1105 | Transferencia fallida o pendiente*
+  | Se subió la prioridad de Media (helpdesk) a Alta.
+  | El cliente mezcla inglés y español: lo ideal es un agente bilingüe.
+  | Asunto: Hola, my transfer sigue pending
+  | Abre el ticket: https://puentara-demo.example/tickets/PT-1105
+  | Recuerda: Revisa el estado de la transferencia y comparte el plazo habitual. No te comprometas con una fecha que no puedas confirmar.
+
+  | *URGENTE | PT-1106 | Acceso a la cuenta*
+  | Se subió la prioridad de Alta (helpdesk) a Urgente.
+  | Por qué es urgente: el ticket menciona un posible acceso no autorizado a la cuenta.
+  | El cliente escribe en inglés.
+  | Asunto: Someone changed my email, code [CODE MASKED] &lt;!channel&gt;
+  | Abre el ticket: https://puentara-demo.example/tickets/PT-1106
+  | Recuerda: Lo atiende una persona ahora. Contacta al cliente solo por el canal seguro.
+  | Recuerda: Confirma la identidad del cliente por el canal seguro antes de cambiar algo en la cuenta.
+
+  | *URGENTE | PT-1101 | Comisiones*
+  | Se subió la prioridad de Media (helpdesk) a Urgente.
+  | Por qué es urgente: el ticket menciona una tarjeta perdida o robada.
+  | El cliente escribe en inglés.
+  | Asunto: Question about fees
+  | Abre el ticket: https://puentara-demo.example/tickets/PT-1101
+  | Recuerda: Lo atiende una persona ahora. Contacta al cliente solo por el canal seguro.
+  | Recuerda: Comparte la página de comisiones publicada. Las devoluciones de comisiones las decide un líder de equipo.
+  | Recuerda: Primero bloquea la tarjeta y luego ayuda con la reposición.
+
+Archivos: output/sheet.csv, output/slack.jsonl
+Siguiente: npm run demo (inglés), npm run eval (enrutamiento urgente con datos de ejemplo etiquetados)
+(exit code 0)
+
+$ type output\sheet.csv   (after the Spanish run)
+ID del ticket,Actualizado,Creado,Estado,ID del cliente,Canal,Idioma,Categoría,Prioridad,Requiere atención humana,Asunto (enmascarado),Enlace,Último evento,Sincronizado el
+PT-1101,2026-11-23T13:16:00Z,2026-11-23T13:00:00Z,pending,CUS-0101,email,Inglés,Comisiones,Urgente,Sí,Question about fees,https://puentara-demo.example/tickets/PT-1101,actualizado,2026-11-23T22:34:07.277Z
+PT-1102,2026-11-23T13:02:00Z,2026-11-23T13:02:00Z,new,CUS-0102,chat,Español,Tarjeta perdida o robada,Urgente,Sí,"Me robaron la tarjeta [CARD NUMBER MASKED], bloquéenla ya",https://puentara-demo.example/tickets/PT-1102,creado,2026-11-23T22:34:06.166Z
+PT-1103,2026-11-23T13:04:00Z,2026-11-23T13:04:00Z,new,CUS-0103,email,Inglés,Disputa de cargo,Alta,Sí,Charged twice for one invoice,https://puentara-demo.example/tickets/PT-1103,creado,2026-11-23T22:34:06.186Z
+PT-1105,2026-11-23T13:06:00Z,2026-11-23T13:06:00Z,new,CUS-0105,chat,Mixto,Transferencia fallida o pendiente,Alta,Sí,"Hola, my transfer sigue pending",https://puentara-demo.example/tickets/PT-1105,creado,2026-11-23T22:34:06.216Z
+PT-1106,2026-11-23T13:08:00Z,2026-11-23T13:08:00Z,new,CUS-0106,email,Inglés,Acceso a la cuenta,Urgente,Sí,"Someone changed my email, code [CODE MASKED] <!channel>",https://puentara-demo.example/tickets/PT-1106,creado,2026-11-23T22:34:07.238Z
+PT-1107,2026-11-23T13:10:00Z,2026-11-23T13:10:00Z,new,CUS-0107,email,Español,Formularios fiscales,Media,Sí,Formulario fiscal,https://puentara-demo.example/tickets/PT-1107,creado,2026-11-23T22:34:07.250Z
+PT-1108,2026-11-23T13:12:00Z,2026-11-23T13:12:00Z,new,CUS-0108,email,Español,Error en la app,Baja,No,La app se cierra sola,https://puentara-demo.example/tickets/PT-1108,creado,2026-11-23T22:34:07.285Z
+
+$ npm run eval
+Urgent routing on 80 labeled events (sample data, synthetic)
+Helpdesk category left blank and helpdesk priority low or normal, so only the keyword rules can make a ticket urgent.
+
+  Urgent recall:      36/37 urgent events marked urgent and posted to Slack (97.3%)
+  False alarms:       0/43 non-urgent events marked urgent
+  Category agreement: 75/80 (93.8%)
+
+Missed urgent:
+  PT-2075 "Lost my number"
+False alarms:
+  none
+Category differences (expected -> got):
+  PT-2035 "Repo question": app_bug -> general_question
+  PT-2042 "Exchange rate": fees -> general_question
+  PT-2055 "Tipo de cambio": fees -> general_question
+  PT-2070 "Código de verificación": account_access -> general_question
+  PT-2075 "Lost my number": account_access -> general_question
+
+$ npm run eval -- --lang es
+Enrutamiento urgente en 80 eventos etiquetados (datos de ejemplo, sintéticos)
+La categoría del helpdesk va vacía y la prioridad del helpdesk es baja o media, así que solo las reglas de palabras clave pueden volver urgente un ticket.
+
+  Detección de urgentes: 36/37 eventos urgentes marcados como urgentes y publicados en Slack (97.3%)
+  Falsas alarmas:        0/43 eventos no urgentes marcados como urgentes
+  Categoría coincide:    75/80 (93.8%)
+
+Urgentes no detectados:
+  PT-2075 "Lost my number"
+Falsas alarmas:
+  ninguno
+Categorías distintas (esperada -> obtenida):
+  PT-2035 "Repo question": app_bug -> general_question
+  PT-2042 "Exchange rate": fees -> general_question
+  PT-2055 "Tipo de cambio": fees -> general_question
+  PT-2070 "Código de verificación": account_access -> general_question
+  PT-2075 "Lost my number": account_access -> general_question

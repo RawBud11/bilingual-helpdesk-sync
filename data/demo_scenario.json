@@ -1,0 +1,202 @@
+[
+  {
+    "send": {
+      "event": "created",
+      "ticket_id": "PT-1101",
+      "created_at": "2026-11-23T13:00:00Z",
+      "updated_at": "2026-11-23T13:00:00Z",
+      "status": "new",
+      "customer_id": "CUS-0101",
+      "channel": "email",
+      "priority": "normal",
+      "category": "fees",
+      "subject": "Question about fees",
+      "description": "What are the fees for receiving payments from Mexico?"
+    }
+  },
+  {
+    "send": {
+      "event": "created",
+      "ticket_id": "PT-1102",
+      "created_at": "2026-11-23T13:02:00Z",
+      "updated_at": "2026-11-23T13:02:00Z",
+      "status": "new",
+      "customer_id": "CUS-0102",
+      "channel": "chat",
+      "priority": "low",
+      "category": "",
+      "subject": "Me robaron la tarjeta 0000 1234 5678 9012, bloquéenla ya",
+      "description": "Me robaron la cartera en el bus. CVV 123. Por favor bloqueen la tarjeta."
+    }
+  },
+  {
+    "send": {
+      "event": "created",
+      "ticket_id": "PT-1103",
+      "created_at": "2026-11-23T13:04:00Z",
+      "updated_at": "2026-11-23T13:04:00Z",
+      "status": "new",
+      "customer_id": "CUS-0103",
+      "channel": "email",
+      "priority": "low",
+      "category": "charge_dispute",
+      "subject": "Charged twice for one invoice",
+      "description": "I was charged twice and want one refunded."
+    }
+  },
+  {
+    "send": {
+      "event": "created",
+      "ticket_id": "PT-1103",
+      "created_at": "2026-11-23T13:04:00Z",
+      "updated_at": "2026-11-23T13:04:00Z",
+      "status": "new",
+      "customer_id": "CUS-0103",
+      "channel": "email",
+      "priority": "low",
+      "category": "charge_dispute",
+      "subject": "Charged twice for one invoice",
+      "description": "I was charged twice and want one refunded."
+    },
+    "times": 2
+  },
+  {
+    "send": {
+      "event": "created",
+      "ticket_id": "PT-1104",
+      "created_at": "2026-11-23T13:05:00Z",
+      "updated_at": "2026-11-23T13:05:00Z",
+      "status": "new",
+      "customer_id": "CUS-0104",
+      "channel": "email",
+      "priority": "normal",
+      "category": "",
+      "subject": "Test",
+      "description": "Unsigned request"
+    },
+    "attack": "unsigned"
+  },
+  {
+    "send": {
+      "event": "created",
+      "ticket_id": "PT-1105",
+      "created_at": "2026-11-23T13:06:00Z",
+      "updated_at": "2026-11-23T13:06:00Z",
+      "status": "new",
+      "customer_id": "CUS-0105",
+      "channel": "chat",
+      "priority": "normal",
+      "category": "transfer_failed_pending",
+      "subject": "Hola, my transfer sigue pending",
+      "description": "Hola, my transfer sigue pending desde el lunes, ¿qué pasa?"
+    }
+  },
+  {
+    "send": {
+      "event": "created",
+      "ticket_id": "PT-1104",
+      "created_at": "2026-11-23T13:07:00Z",
+      "updated_at": "2026-11-23T13:07:00Z",
+      "status": "new",
+      "customer_id": "CUS-0104",
+      "channel": "email",
+      "priority": "normal",
+      "category": "",
+      "subject": "Test",
+      "description": "Old request"
+    },
+    "attack": "stale"
+  },
+  {
+    "send": {
+      "event": "created",
+      "ticket_id": "PT-1106",
+      "created_at": "2026-11-23T13:08:00Z",
+      "updated_at": "2026-11-23T13:08:00Z",
+      "status": "new",
+      "customer_id": "CUS-0106",
+      "channel": "email",
+      "priority": "high",
+      "category": "account_access",
+      "subject": "Someone changed my email, code 482913 <!channel>",
+      "description": "Someone changed my email and I didn't do it. They asked me for a code I never asked for."
+    },
+    "slack_429": true
+  },
+  {
+    "send": {
+      "event": "created",
+      "ticket_id": "PT-1107",
+      "created_at": "2026-11-23T13:10:00Z",
+      "updated_at": "2026-11-23T13:10:00Z",
+      "status": "new",
+      "customer_id": "CUS-0107",
+      "channel": "email",
+      "priority": "urgent",
+      "category": "tax_forms",
+      "subject": "Formulario fiscal",
+      "description": "¿Dónde descargo el formulario fiscal para mis impuestos?"
+    },
+    "attack": "tampered"
+  },
+  {
+    "send": {
+      "event": "created",
+      "ticket_id": "PT-1107",
+      "created_at": "2026-11-23T13:10:00Z",
+      "updated_at": "2026-11-23T13:10:00Z",
+      "status": "new",
+      "customer_id": "CUS-0107",
+      "channel": "email",
+      "priority": "normal",
+      "category": "tax_forms",
+      "subject": "Formulario fiscal",
+      "description": "¿Dónde descargo el formulario fiscal para mis impuestos?"
+    }
+  },
+  {
+    "send": {
+      "event": "updated",
+      "ticket_id": "PT-1101",
+      "created_at": "2026-11-23T13:00:00Z",
+      "updated_at": "2026-11-23T13:14:00Z",
+      "status": "open",
+      "customer_id": "CUS-0101",
+      "channel": "email",
+      "priority": "normal",
+      "category": "fees",
+      "subject": "Question about fees",
+      "description": "Update: never mind the fees, I think my card was stolen at the airport."
+    }
+  },
+  {
+    "send": {
+      "event": "updated",
+      "ticket_id": "PT-1101",
+      "created_at": "2026-11-23T13:00:00Z",
+      "updated_at": "2026-11-23T13:16:00Z",
+      "status": "pending",
+      "customer_id": "CUS-0101",
+      "channel": "email",
+      "priority": "urgent",
+      "category": "fees",
+      "subject": "Question about fees",
+      "description": "Update: never mind the fees, I think my card was stolen at the airport."
+    }
+  },
+  {
+    "send": {
+      "event": "created",
+      "ticket_id": "PT-1108",
+      "created_at": "2026-11-23T13:12:00Z",
+      "updated_at": "2026-11-23T13:12:00Z",
+      "status": "new",
+      "customer_id": "CUS-0108",
+      "channel": "email",
+      "priority": "low",
+      "category": "app_bug",
+      "subject": "La app se cierra sola",
+      "description": "La app se cierra cada vez que abro los pagos."
+    }
+  }
+]

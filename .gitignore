@@ -1,0 +1,26 @@
+# Secrets: never commit a real key, secret or webhook URL
+.env
+.env.*
+!.env.example
+
+# Private working notes and freelance copy (owner convention)
+NOTES.md
+UPWORK.md
+
+# Node
+node_modules/
+
+# Generated at run time (demo output, failed deliveries, idempotency state)
+output/
+data/state/
+
+# Python (not used here, ignored in case a tool creates it)
+.venv/
+__pycache__/
+.pytest_cache/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

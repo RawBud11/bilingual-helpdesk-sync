@@ -1,0 +1,4 @@
+# Keep generated files byte-for-byte identical on Windows, macOS and Linux,
+# so the "seed data is reproducible" test passes everywhere.
+* text=auto eol=lf
+*.png binary
